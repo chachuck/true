@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชวินวิทย์ ส่งซองทรูมันนี่ให้คุณ!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F7F7F7;
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            overflow: hidden; /* ป้องกันการเลื่อนหน้าจอ */
+        }
+
+        /* คอนเทนเนอร์หลักจำลองหน้าจอมือถือ */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* ส่วนหัว: กราฟิกตัวการ์ตูน */
+        .header-graphics {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header-graphics img {
+            width: 200px;
+        }
+
+        /* ชื่อผู้ส่งและข้อความ */
+        .sender-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sender-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+            margin: 0;
+        }
+        .sender-desc {
+            font-size: 14px;
+            color: #666666;
+            margin: 5px 0 0 0;
+        }
+
+        /* ช่องกรอกเบอร์โทรศัพท์ */
+        .input-group {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+        .input-label {
+            font-size: 14px;
+            color: #333333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .phone-input {
+            width: 100%;
+            height: 45px;
+            border: 1px solid #DDDDDD;
+            border-radius: 8px;
+            padding: 0 15px;
+            font-size: 16px;
+            color: #333333;
+            box-sizing: border-box;
+        }
+        .phone-input::placeholder {
+            color: #BBBBBB;
+        }
+
+        /* ลิงก์ข้อความด้านล่าง */
+        .helper-links {
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+        }
+        .helper-links p {
+            margin: 5px 0;
+        }
+        .helper-links a {
+            color: #0085FF;
+            text-decoration: none;
+        }
+
+        /* ปุ่มรับของเลย (สีส้ม) - วางคงที่ด้านล่าง */
+        .footer-button {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+        }
+        .btn-submit {
+            width: 100%;
+            height: 50px;
+            background-color: #FF8F00; /* สีส้ม TrueMoney */
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:active {
+            background-color: #E68100;
+        }
+
+        /* --- ส่วนของผีหลอก (Scare Overlay) --- */
+        #jumpscare {
+            display: none; /* ซ่อนไว้ตอนแรก */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        #jumpscare img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* ปรับรูปผีให้เต็มจอ */
+        }
+
+        /* แอนิเมชันหน้าจอสั่น */
+      
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-content">
+        <div class="header-graphics">
+            <img src="https://i.postimg.cc/9FqzNP6P/Screenshot-2026-05-24-125338.png" alt="TrueMoney Character">
+        </div>
+
+        <div class="sender-info">
+            <h1 class="sender-name">ชวิลวิทย์ ***</h1>
+            <p class="sender-desc">ส่งซองทรูมันนี่ให้คุณ</p>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">กรอก เบอร์โทรศัพท์ เพื่อรับของ</label>
+            <input type="tel" class="phone-input" placeholder="08X-XXX-XXXX" maxlength="10">
+        </div>
+
+        <div class="helper-links">
+            <p>หากคุณยังไม่มีบัญชี ทรูมันนี่ <a href="#">สมัครสมาชิกที่นี่</a></p>
+            <p><a href="#">ดูรายละเอียดของ</a></p>
+        </div>
+
+        <div class="footer-button">
+            <button class="btn-submit" onclick="startScare()">รับของเลย</button>
+        </div>
+    </div>
+
+    <div id="jumpscare">
+        <img src="https://i.postimg.cc/6QxZhbTj/69749.jpg" alt="Ghost">
+        
+    </div>
+
+    <script>
+        function startScare() {
+            // ซ่อนหน้าจออั่งเปา
+            document.getElementById('main-content').style.display = 'none';
+            
+            // แสดงหน้าผีและสั่งให้จอสั่น
+            const jumpscareDiv = document.getElementById('jumpscare');
+            jumpscareDiv.style.display = 'flex';
+            jumpscareDiv.style.animation = "shake 0.1s infinite";
+            
+            // เล่นเสียงกรี๊ดและเปิดเสียงดังสุด
+            const sound = document.getElementById('screamSound');
+            sound.volume = 1.0; 
+            sound.play().catch(error => {
+                console.log("Browser blocked autoplay:", error);
+                // ในกรณีที่บราวเซอร์บล็อกเสียง จะต้องให้ผู้ใช้คลิกหน้าจออีกครั้ง
+                alert("เกิดข้อผิดพลาด กรุณาคลิกเพื่อรับซองอีกครั้ง");
+            });
+        }
+    </script>
+
+</body>
+</html>
